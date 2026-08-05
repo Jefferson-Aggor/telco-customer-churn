@@ -1,6 +1,6 @@
 from sklearn.metrics import classification_report, confusion_matrix
 
-def evaluate_model(model, X_test, y_test, threshold=0.2):
+def evaluate_model(model, X_test, y_test, threshold=0.25):
     proba = model.predict_proba(X_test)[:, 1]
     y_pred = (proba >= threshold).astype(int)
 
