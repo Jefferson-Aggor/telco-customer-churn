@@ -1,3 +1,4 @@
 mlflow.db
 mlruns
 /src/data/test.*
+__pycache__/
