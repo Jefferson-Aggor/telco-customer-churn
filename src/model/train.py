@@ -5,20 +5,22 @@ from sklearn.metrics import recall_score, accuracy_score, precision_score, f1_sc
 
 import mlflow
 
-best_xgb_params: dict = {
-    'n_estimators': 271,
-    'learning_rate': 0.16202,
-    'max_depth': 7,
-    'subsample': 0.9993595834117607,
-    'colsample_bytree': 0.7877,
-    'min_child_weight': 10,
-    'gamma': 3.8280,
-    'reg_alpha': 4.1338,
-    'reg_lambda': 0.4117,
-    'n_jobs': -1,
-    'random_state': 42,
-    'eval_metric': 'logloss'
-}
+from model.tune import tune_model
+
+# best_xgb_params: dict = {
+#     'n_estimators': 271,
+#     'learning_rate': 0.16202,
+#     'max_depth': 7,
+#     'subsample': 0.9993595834117607,
+#     'colsample_bytree': 0.7877,
+#     'min_child_weight': 10,
+#     'gamma': 3.8280,
+#     'reg_alpha': 4.1338,
+#     'reg_lambda': 0.4117,
+#     'n_jobs': -1,
+#     'random_state': 42,
+#     'eval_metric': 'logloss'
+# }
 
 def train_model(df: pd.DataFrame, target_col="Churn", threshold=0.25):
     X = df.drop(columns=[target_col])
@@ -27,8 +29,9 @@ def train_model(df: pd.DataFrame, target_col="Churn", threshold=0.25):
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, stratify=y, random_state=42
     )
+    best_params = tune_model(X_train, y_train, n_trials=30)
 
-    model = XGBClassifier(**best_xgb_params)
+    model = XGBClassifier(**best_params)
 
     with mlflow.start_run():
         model.fit(X_train, y_train)
@@ -36,7 +39,7 @@ def train_model(df: pd.DataFrame, target_col="Churn", threshold=0.25):
         proba = model.predict_proba(X_test)[:, 1]
         y_pred = (proba >= threshold).astype(int)
 
-        mlflow.log_params(best_xgb_params)
+        mlflow.log_params(best_params)
         mlflow.log_param("threshold", threshold)
 
         metrics = {
