@@ -26,7 +26,7 @@ def tune_model(X, y, n_trials=30):
         trial.set_user_attr("precision", scores["test_precision"].mean())
         trial.set_user_attr("f1", scores["test_f1"].mean())
 
-        return scores["recall"].mean()
+        return scores["test_recall"].mean()
 
     study = optuna.create_study(
         direction="maximize",
