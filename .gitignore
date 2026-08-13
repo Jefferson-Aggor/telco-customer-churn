@@ -1,6 +1,6 @@
 mlflow.db
 mlruns
 /src/data/test.*
-__pycache__/
+__pycache__
 __init__.py
 /artifacts

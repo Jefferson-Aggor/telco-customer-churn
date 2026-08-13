@@ -31,7 +31,7 @@ def main():
 
     # Train
     model, metrics, columns, threshold = train_model(data_preprocessed)
-    print(metrics)
+    print(columns)
 
     ARTIFACTS.mkdir(exist_ok=True)
     joblib.dump(
