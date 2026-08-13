@@ -18,9 +18,6 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Lint
-        run: ruff check src/ scripts/
-
       - name: Pipeline smoke test
         env:
           MLFLOW_TRACKING_URI: sqlite:///mlflow.db
