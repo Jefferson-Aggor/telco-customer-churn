@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 
 import mlflow
 import mlflow.xgboost
@@ -17,7 +16,7 @@ from xgboost import XGBClassifier
 from src.model.tune import tune_model
 
 
-mlflow.set_tracking_uri("http://localhost:5000")
+mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000"))
 mlflow.set_experiment("Telco churn: XGBOOST")
 
 
