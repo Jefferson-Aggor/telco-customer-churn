@@ -3,4 +3,3 @@ mlruns
 /src/data/test.*
 __pycache__
 __init__.py
-/artifacts
