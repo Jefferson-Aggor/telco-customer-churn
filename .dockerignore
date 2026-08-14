@@ -1,0 +1,40 @@
+# Version control
+.git
+.gitignore
+
+# Environments
+.conda
+.venv
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Not needed at serving time
+notebooks/
+scripts/
+src/
+data/
+tests/
+params/
+*.ipynb
+
+# Editor
+.vscode
+.idea
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Docs
+README.md
+*.md
